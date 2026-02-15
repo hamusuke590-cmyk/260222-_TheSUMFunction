@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUM関数・超入門図解ガイド</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans JP', sans-serif; background-color: #f0f9ff; }
+        .card { transition: transform 0.3s ease; }
+        .card:hover { transform: translateY(-5px); }
+        .math-font { font-family: 'Courier New', Courier, monospace; }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-blue-600 mb-4">
+                <span class="inline-block bg-blue-100 px-4 py-2 rounded-lg">SUM関数</span> の魔法
+            </h1>
+            <p class="text-lg text-gray-600">〜 中学生でも3分でマスターできる最強図解 〜</p>
+        </header>
+
+        <!-- Section 1: The Concept -->
+        <section class="bg-white rounded-3xl p-6 md:p-10 shadow-xl mb-12">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                <span class="bg-blue-500 text-white w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">1</span>
+                SUM関数ってなに？
+            </h2>
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <p class="text-gray-700 leading-relaxed text-lg">
+                        一言でいうと、<span class="font-bold text-blue-600 border-b-2 border-blue-300">「バラバラな数字をカゴに入れて、一瞬で合計を出す魔法」</span>です。
+                    </p>
+                    <div class="mt-6 space-y-3">
+                        <div class="flex items-center text-gray-600">
+                            <span class="text-green-500 mr-2">✔</span> 1つずつ足し算しなくていい
+                        </div>
+                        <div class="flex items-center text-gray-600">
+                            <span class="text-green-500 mr-2">✔</span> 数字が増えてもへっちゃら
+                        </div>
+                        <div class="flex items-center text-gray-600">
+                            <span class="text-green-500 mr-2">✔</span> 計算ミスがなくなる
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-blue-50 rounded-2xl p-6 flex flex-col items-center justify-center border-2 border-dashed border-blue-200">
+                    <!-- Visual Illustration -->
+                    <div class="flex space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-red-400 rounded flex items-center justify-center text-white font-bold animate-float">10</div>
+                        <div class="w-10 h-10 bg-yellow-400 rounded flex items-center justify-center text-white font-bold animate-float" style="animation-delay: 0.5s">25</div>
+                        <div class="w-10 h-10 bg-green-400 rounded flex items-center justify-center text-white font-bold animate-float" style="animation-delay: 1s">15</div>
+                    </div>
+                    <div class="text-3xl mb-4 text-blue-400">⬇</div>
+                    <div class="relative">
+                        <svg viewBox="0 0 100 60" class="w-32 h-20 fill-blue-500">
+                            <path d="M10,10 L90,10 L80,50 L20,50 Z" />
+                        </svg>
+                        <div class="absolute inset-0 flex items-center justify-center text-white font-bold text-xl pt-2">SUM</div>
+                    </div>
+                    <div class="mt-4 text-2xl font-bold text-gray-800">合計: 50</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: How to write -->
+        <section class="bg-gray-800 rounded-3xl p-6 md:p-10 shadow-xl mb-12 text-white">
+            <h2 class="text-2xl font-bold mb-8 flex items-center">
+                <span class="bg-yellow-400 text-gray-900 w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">2</span>
+                呪文の書き方（ルール）
+            </h2>
+            <div class="text-center">
+                <div class="inline-block bg-gray-900 px-6 py-4 rounded-xl border border-gray-700 mb-8">
+                    <span class="text-pink-400 text-3xl md:text-5xl math-font">=SUM(</span>
+                    <span class="text-yellow-400 text-3xl md:text-5xl math-font font-bold underline">A1:A5</span>
+                    <span class="text-pink-400 text-3xl md:text-5xl math-font">)</span>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-6 text-left">
+                    <div class="p-4 bg-gray-700 rounded-lg">
+                        <div class="text-pink-400 font-bold mb-2">=SUM</div>
+                        <p class="text-sm">「今から合計を出すよ！」という合図です。半角で書きましょう。</p>
+                    </div>
+                    <div class="p-4 bg-gray-700 rounded-lg border-l-4 border-yellow-400">
+                        <div class="text-yellow-400 font-bold mb-2">A1:A5</div>
+                        <p class="text-sm">「A1からA5まで全部」という意味。この<span class="text-yellow-300 font-bold">「:（コロン）」</span>が「〜から〜まで」のしるし！</p>
+                    </div>
+                    <div class="p-4 bg-gray-700 rounded-lg">
+                        <div class="text-pink-400 font-bold mb-2">(カッコ)</div>
+                        <p class="text-sm">計算したい範囲を優しく包んであげましょう。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Comparison -->
+        <section class="bg-white rounded-3xl p-6 md:p-10 shadow-xl mb-12">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                <span class="bg-blue-500 text-white w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">3</span>
+                なぜこれを使うの？（比較）
+            </h2>
+            <div class="grid md:grid-cols-2 gap-4">
+                <!-- Manual -->
+                <div class="border-2 border-red-100 rounded-2xl p-6 bg-red-50">
+                    <div class="text-red-600 font-bold mb-4 flex items-center">
+                        <span class="mr-2">❌</span> めんどくさい方法
+                    </div>
+                    <div class="bg-white p-3 rounded border border-red-200 text-gray-600 text-sm mb-4">
+                        =A1+A2+A3+A4+A5+A6+A7...
+                    </div>
+                    <ul class="text-xs text-red-500 space-y-1">
+                        <li>・書くのが大変</li>
+                        <li>・途中で間違えやすい</li>
+                        <li>・データが増えたら書き直し</li>
+                    </ul>
+                </div>
+                <!-- SUM -->
+                <div class="border-2 border-green-100 rounded-2xl p-6 bg-green-50">
+                    <div class="text-green-600 font-bold mb-4 flex items-center">
+                        <span class="mr-2">⭕</span> SUM関数を使う方法
+                    </div>
+                    <div class="bg-white p-3 rounded border border-green-200 text-gray-800 font-mono text-sm mb-4">
+                        =SUM(A1:A100)
+                    </div>
+                    <ul class="text-xs text-green-600 space-y-1">
+                        <li>・一瞬で終わる</li>
+                        <li>・100個でも1000個でもOK</li>
+                        <li>・ミスがない！</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Interactive Example -->
+        <section class="bg-indigo-600 rounded-3xl p-6 md:p-10 shadow-xl mb-12 text-white overflow-hidden relative">
+            <div class="relative z-10">
+                <h2 class="text-2xl font-bold mb-6">直感イメージ：点呼をとるリーダー</h2>
+                <div class="flex flex-col md:flex-row items-center justify-around gap-8">
+                    <div class="flex-1 text-center">
+                        <div class="text-5xl mb-4">🏃🏃🏃🏃🏃</div>
+                        <p class="text-indigo-100 text-sm">「1番から5番、全員集合！」</p>
+                    </div>
+                    <div class="text-3xl">➡️</div>
+                    <div class="flex-1 bg-white text-indigo-900 p-6 rounded-2xl shadow-inner">
+                        <div class="text-center font-bold border-b pb-2 mb-4">出席簿</div>
+                        <div class="flex justify-between text-sm py-1 border-b"><span>A1: 田中</span><span>1点</span></div>
+                        <div class="flex justify-between text-sm py-1 border-b"><span>A2: 鈴木</span><span>2点</span></div>
+                        <div class="flex justify-between text-sm py-1 border-b"><span>A3: 佐藤</span><span>3点</span></div>
+                        <div class="flex justify-between text-sm py-1 border-b font-bold text-indigo-600"><span>SUM(A1:A3)</span><span>= 6点</span></div>
+                    </div>
+                </div>
+            </div>
+            <!-- Background Decoration -->
+            <div class="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-indigo-500 rounded-full opacity-50"></div>
+        </section>
+
+        <!-- Pro Tips -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <div class="card bg-white p-6 rounded-2xl shadow-lg border-b-4 border-yellow-400">
+                <div class="text-yellow-500 text-2xl mb-2">💡</div>
+                <h3 class="font-bold text-gray-800 mb-2 text-sm">離れた場所もOK</h3>
+                <p class="text-xs text-gray-600 leading-relaxed">カンマ「,」を使えば「ココとココ」も計算できる！<br>例：=SUM(A1, B5)</p>
+            </div>
+            <div class="card bg-white p-6 rounded-2xl shadow-lg border-b-4 border-blue-400">
+                <div class="text-blue-500 text-2xl mb-2">🖱️</div>
+                <h3 class="font-bold text-gray-800 mb-2 text-sm">マウスでなぞるだけ</h3>
+                <p class="text-xs text-gray-600 leading-relaxed">わざわざ文字を打たなくても、マウスで範囲を囲めば勝手に入力されるよ。</p>
+            </div>
+            <div class="card bg-white p-6 rounded-2xl shadow-lg border-b-4 border-green-400">
+                <div class="text-green-500 text-2xl mb-2">⚡</div>
+                <h3 class="font-bold text-gray-800 mb-2 text-sm">自動更新</h3>
+                <p class="text-xs text-gray-600 leading-relaxed">元の数字を書き換えると、合計も勝手に書き換わる！魔法みたいだね。</p>
+            </div>
+        </div>
+
+        <!-- Conclusion -->
+        <footer class="text-center pb-12">
+            <p class="text-gray-500 text-sm mb-4">これで君もSUMマスター！次は平均を出す「AVERAGE」に挑戦してみよう。</p>
+            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-6 py-2 rounded-full text-sm font-bold transition">
+                上に戻る
+            </button>
+        </footer>
+    </div>
+</body>
+</html>
